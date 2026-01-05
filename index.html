@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=BBH+Bartle&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=BBH+Bartle&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <h1><span style="color: coral;">WebWeave</span> To-Do List</h1>
+            <li><a href="Pomodoro.html">Pomodoro</a></li>
+            <li><a href="Settings.html">Settings</a></li>
+            <li><a href="Sign-in.html">Sign-up or login-in</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <div class="time-display" id="timeDisplay">00:00:00</div>
+                <div class="stats-container">
+                    <h3>Completed Tasks</h3>
+                    <div class="count-display" id="completedCount">0</div>
+                </div>
+                <div class="classification-status">
+                    <h3>Active Categories</h3>
+                    <div id="categoryStatus">No active tasks</div>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <div class="time-display" style="border:none; padding:0; text-align:left; font-size:1.5rem;">Money Saver</div>
+                
+                <div class="money-input-group">
+                    <label for="monthlyIncome">Monthly Income ($)</label>
+                    <input type="number" id="monthlyIncome" class="money-input" placeholder="0.00">
+                </div>
+
+                <div class="money-input-group">
+                    <label for="savingsPercent">Savings Commission</label>
+                    <select id="savingsPercent" class="money-input">
+            <div class="sidebar-card">
+                <div class="time-display" style="border:none; padding:0; text-align:left; font-size:1.5rem;">Money Saver</div>
+                
+                <div class="money-input-group">
+                    <label for="monthlyIncome">Monthly Income ($)</label>
+                    <input type="number" id="monthlyIncome" class="money-input" placeholder="0.00">
+                </div>
+
+                <div class="money-input-group">
+                    <label for="savingsPercent">Savings Commission</label>
+                    <select id="savingsPercent" class="money-input">
+                        <option value="0.10">10%</option>
+                        <option value="0.15">15%</option>
+                        <option value="0.20">20%</option>
+                    </select>
+                </div>
+
+                <div class="money-result">
+                    <label>Savings Amount</label>
+                    <div class="money-value" id="savingsAmount">$0.00</div>
+                </div>
+
+                <!-- Expense Tracker Section -->
+                <div class="money-input-group" style="margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px;">
+                    <label style="margin-bottom: 5px;">Add Expense</label>
+                    <div style="display: flex; gap: 5px;">
+                        <input type="text" id="expenseName" class="money-input" placeholder="Name" style="flex: 2;">
+                        <input type="number" id="expenseAmount" class="money-input" placeholder="$" style="flex: 1;">
+                    </div>
+                    <button id="addExpenseBtn" class="btn-green" style="width: 100%; margin-top: 5px; padding: 8px;">Add Expense</button>
+                </div>
+
+                <ul id="expenseList" class="expense-list">
+                    <!-- Expenses will go here -->
+                </ul>
+
+                <div class="money-result">
+                    <label>Remaining Balance</label>
+                    <div class="money-value" id="remainingBalance">$0.00</div>
+                </div>
+
+                <div class="money-input-group" style="margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px;">
+                    <label for="savingsGoal">Savings Goal ($)</label>
+                    <input type="number" id="savingsGoal" class="money-input" placeholder="Target Amount">
+                </div>
+                
+                <div id="goalFeedback" style="font-size: 0.9rem; color: var(--muted);"></div>
+            </div>
+        </aside>
+
+        <main class="todo-container">
+            <div class="input-group">
+                <input type="text" id="taskInput" placeholder="Enter a new task...">
+                <input type="datetime-local" id="taskDateTime" title="Due Date">
+                <select id="categorySelect">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="health">Health</option>
+                </select>
+                <div class="button-group">
+                    <button id="addTaskBtn" class="btn-green">Add Task</button>
+                    <button id="removeTaskBtn" class="btn-red">Remove Completed</button>
+                </div>
+            </div>
+            <ul id="taskList" class="task-list">
+                <!-- Tasks will be added here -->
+            </ul>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

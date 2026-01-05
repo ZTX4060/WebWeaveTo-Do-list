@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=BBH+Bartle&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - To-Do List</title>
+</head>
+<body>
+    <nav>
+        <ul>
+            <h1><span style="color: coral;">WebWeave</span> To-Do List</h1>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Pomodoro.html">Pomodoro</a></li>
+        </ul>
+    </nav>
+
+    <main class="settings-container">
+        <h2>Settings</h2>
+        
+        <div class="setting-item">
+            <label for="theme-select">Theme</label>
+            <select id="theme-select">
+                <option value="dark">Dark</option>
+                <option value="light">Light</option>
+            </select>
+        </div>
+
+        <div class="setting-item">
+            <label for="fontsize-select">Font Size</label>
+            <select id="fontsize-select">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
+            </select>
+        </div>
+
+        <div class="setting-item">
+            <label>Language</label>
+            <div class="coming-soon-wrapper">
+                <button class="coming-soon-btn" disabled>English (Default)</button>
+            </div>
+        </div>
+
+        <div class="setting-item">
+            <button id="clear-data-btn" class="danger-btn">Clear All Data</button>
+        </div>
+    </main>
+
+    <script src="theme.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,672 @@
+:root {
+  --bg: #0c0c12;
+  --text: #e9ecf2;
+  --muted: #9aa3b5;
+  --nav-bg: #1B211A;      
+  --btn-bg: #628141;      
+  --border: #222436;
+  --boxcolor : rgb(67, 83, 65);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Montserrat", "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start; 
+}
+
+
+nav {
+  width: 100%;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 40px; 
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav h1 {
+  margin: 0;
+  font-family: "BBH Bartle", "Anton", "Fraunces", "Montserrat", sans-serif;
+  font-size: 20px; 
+  letter-spacing: 0.8px;
+  color: var(--text); 
+  position: absolute;
+  left: 2.5%;
+  top: center;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  margin-left: auto; 
+}
+
+nav li {
+    margin: 0;
+}
+
+nav a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8px 24px;
+  border-radius: 8px;
+  color: var(--text); 
+  text-decoration: none;
+  transition: transform 160ms ease, filter 160ms ease;
+  text-align: center;
+}
+
+nav a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  text-decoration: underline;
+}
+
+nav a:active {
+  transform: translateY(0);
+}
+
+nav a span.label {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+nav a span.sub {
+  display: none; 
+}
+
+[data-theme="light"] {
+  --bg: #f0f2f5;
+  --text: #1a1a1a;
+  --muted: #666;
+  --nav-bg: #ffffff;
+  --btn-bg: #4CAF50;
+  --border: #ddd;
+}
+
+/* Settings Page Styles */
+.settings-container {
+    padding: 40px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.settings-container h2 {
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.setting-item {
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.setting-item label {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.setting-item select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.danger-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: background-color 0.2s;
+    align-self: flex-start;
+}
+
+.danger-btn:hover {
+    background-color: #c82333;
+}
+
+/* Coming Soon Styles */
+.coming-soon-wrapper {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.coming-soon-btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.coming-soon-wrapper:hover::after {
+    content: "Coming Soon!";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--text);
+    color: var(--bg);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    pointer-events: none;
+    margin-bottom: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* Main Layout */
+.main-container {
+    display: flex;
+    width: 100%;
+    flex: 1;
+    padding: 20px;
+    gap: 20px;
+    position: relative;
+}
+
+/* Sidebar Container */
+.sidebar {
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 100px; /* Adjust based on nav height */
+    margin-left: 5%; /* As requested */
+}
+
+/* Sidebar Cards (Visual Style) */
+.sidebar-card {
+    background: var(--nav-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Money Saver Styles */
+.money-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.money-input-group label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.money-input {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    width: 100%;
+}
+
+.money-result {
+    background: var(--bg);
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+.money-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--btn-bg);
+    margin-top: 4px;
+}
+
+.money-value.expense {
+    color: #dc3545;
+}
+
+.time-display {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 1px;
+    color: var(--text);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-container, .classification-status {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stats-container h3, .classification-status h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.count-display {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--btn-bg);
+}
+
+#categoryStatus {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* To-Do Container (Right Side) */
+.todo-container {
+    flex: 1;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    background: var(--nav-bg);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+#taskInput {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+}
+
+#categorySelect {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-green {
+    background-color: var(--btn-bg);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: filter 0.2s;
+}
+
+.btn-green:hover {
+    filter: brightness(1.1);
+}
+
+.btn-red {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-red:hover {
+    background-color: #c82333;
+}
+
+/* Task List */
+.task-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    background: var(--nav-bg);
+    padding: 15px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    transition: transform 0.2s;
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+}
+
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--btn-bg);
+}
+
+.task-text {
+    font-size: 1rem;
+}
+
+.task-tag {
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.tag-work { background: #4a90e2; color: white; }
+.tag-personal { background: #9b59b6; color: white; }
+.tag-health { background: #2ecc71; color: white; }
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    transition: color 0.2s;
+}
+
+.delete-btn:hover {
+    color: #dc3545;
+}
+
+
+/* Layout Adjustments - Reverted to Side-by-Side */
+.main-container {
+    flex-direction: row;
+    align-items: flex-start; /* Ensure top alignment */
+}
+
+.content-row {
+    display: contents; /* Remove effect of content-row if it lingers in HTML, though we removed it */
+}
+
+.input-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.sidebar {
+    height: fit-content;
+    margin-top: 0;
+}
+
+.todo-container {
+    margin-top: 0; /* Ensure no extra margin pushing it down */
+}
+
+
+/* Pomodoro Timer */
+.timer-display {
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Anton', sans-serif;
+    color: var(--text);
+    margin: 10px 0;
+}
+
+.timer-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Expense List */
+.expense-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    max-height: 150px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    padding: 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.expense-item span:first-child {
+    color: var(--muted);
+}
+
+.expense-item span:last-child {
+    color: #dc3545;
+    font-weight: 600;
+}
+
+.expense-delete {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: 1rem;
+}
+
+.expense-delete:hover {
+    color: #dc3545;
+}
+
+
+#taskDateTime {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.task-date {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+
+/* Upgraded Date Style */
+.task-date {
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.date-separator {
+    color: var(--btn-bg);
+    font-size: 1.2em;
+    line-height: 0;
+}
+
+
+/* Pomodoro Timer Styles */
+.pomodoro-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex: 1;
+    padding: 20px;
+}
+
+.timer-card {
+    background: var(--nav-bg);
+    padding: 40px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+}
+
+.timer-modes {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.mode-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.mode-btn:hover {
+    color: var(--text);
+    border-color: var(--text);
+}
+
+.mode-btn.active {
+    background: var(--btn-bg);
+    color: white;
+    border-color: var(--btn-bg);
+}
+
+.timer-display {
+    font-size: 6rem;
+    font-weight: 700;
+    font-family: 'Anton', sans-serif;
+    margin: 20px 0;
+    color: var(--text);
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.control-btn {
+    background: var(--text);
+    color: var(--bg);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s;
+    min-width: 120px;
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn.secondary {
+    background: transparent;
+    border: 2px solid var(--text);
+    color: var(--text);
+}
+
